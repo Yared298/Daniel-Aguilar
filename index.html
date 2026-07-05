@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Law Office of Daniel Aguilar — Business &amp; Employment Counsel, Arlington VA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FAFAF7;
-    --paper-dim:#F1EFE8;
-    --ink:#14181C;
-    --navy:#16233B;
-    --navy-2:#1E304D;
-    --gold:#A9862F;
-    --steel:#667085;
-    --line:#E1DED4;
-    --line-on-navy:rgba(250,250,247,0.14);
+    --paper:#EAE7DE;
+    --paper-dim:#E0DCD0;
+    --ink:#24282B;
+    --navy:#101B2C;
+    --navy-2:#16233A;
+    --gold:#93783E;
+    --steel:#6E7570;
+    --line:#D2CDBE;
+    --line-on-navy:rgba(234,231,222,0.12);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -28,20 +28,21 @@
     -webkit-font-smoothing:antialiased;
   }
   h1,h2,h3,.display{
-    font-family:'Lora',serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
+    font-family:'Source Serif 4',serif;
+    font-weight:500;
+    letter-spacing:0;
     margin:0;
   }
   a{color:inherit;text-decoration:none;}
   ::selection{background:var(--gold); color:var(--paper);}
   :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
 
   .eyebrow{
     font-size:12px;
-    font-weight:600;
-    letter-spacing:0.14em;
+    font-weight:500;
+    letter-spacing:0.09em;
     text-transform:uppercase;
     color:var(--gold);
     display:flex;
@@ -58,16 +59,20 @@
   }
   .nav{
     display:flex; align-items:center; justify-content:space-between;
-    padding:20px 32px; max-width:1120px; margin:0 auto;
+    padding:18px 32px; max-width:1120px; margin:0 auto; gap:12px;
+  }
+  @media (max-width:640px){
+    .nav{ padding:14px 20px; }
+    .brand-sub{ display:none; }
   }
   .brand{ display:flex; align-items:center; gap:13px; }
   .monogram{
     width:40px; height:40px; flex:none;
     border:1px solid var(--navy);
     display:flex; align-items:center; justify-content:center;
-    font-family:'Lora',serif; font-size:15px; font-weight:600; color:var(--navy);
+    font-family:'Source Serif 4',serif; font-size:15px; font-weight:500; color:var(--navy);
   }
-  .brand-name{ font-family:'Lora',serif; font-size:18px; font-weight:600; color:var(--ink); line-height:1.15; }
+  .brand-name{ font-family:'Source Serif 4',serif; font-size:18px; font-weight:500; color:var(--ink); line-height:1.15; }
   .brand-sub{ font-size:11px; letter-spacing:0.08em; color:var(--steel); text-transform:uppercase; }
   .links{ display:flex; gap:34px; align-items:center; }
   .links a{ font-size:14px; color:var(--ink); opacity:0.72; transition:opacity .2s; }
@@ -75,9 +80,41 @@
   @media (max-width:880px){ .links{display:none;} }
   .nav-actions{ display:flex; align-items:center; gap:18px; }
   .phone-link{ font-size:14.5px; color:var(--navy); font-weight:600; white-space:nowrap; }
+
+  .menu-toggle{
+    display:none;
+    width:38px; height:38px;
+    border:1px solid var(--line);
+    background:none; cursor:pointer;
+    align-items:center; justify-content:center;
+    flex:none;
+  }
+  .menu-toggle svg{ width:18px; height:18px; }
+  @media (max-width:640px){
+    .nav-actions .btn-navy{ display:none; }
+    .menu-toggle{ display:flex; }
+  }
+  @media (max-width:420px){
+    .phone-link{ display:none; }
+  }
+  .mobile-panel{
+    display:none;
+    flex-direction:column;
+    border-top:1px solid var(--line);
+    background:var(--paper);
+  }
+  .mobile-panel.open{ display:flex; }
+  .mobile-panel a{
+    padding:16px 32px;
+    font-size:15px;
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-panel a:last-child{ border-bottom:none; }
+  @media (min-width:641px){ .mobile-panel{ display:none !important; } }
   .btn{
     display:inline-flex; align-items:center; gap:8px;
-    padding:12px 22px; font-size:13.5px; font-weight:600;
+    padding:12px 22px; font-size:13.5px; font-weight:500;
     border:1px solid transparent; cursor:pointer; white-space:nowrap;
     transition:background .2s, border-color .2s, color .2s;
   }
@@ -90,6 +127,7 @@
 
   /* ---------- HERO ---------- */
   .hero{ padding:88px 0 96px; }
+  @media (max-width:640px){ .hero{ padding:48px 0 56px; } }
   .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:start; }
   .hero h1{
     font-size:clamp(36px,4.4vw,52px);
@@ -102,12 +140,17 @@
     max-width:52ch; margin-bottom:34px;
   }
   .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  @media (max-width:480px){
+    .hero-actions{ flex-direction:column; }
+    .hero-actions .btn{ width:100%; justify-content:center; }
+  }
 
   .info-card{
     background:var(--navy);
     color:var(--paper);
     padding:38px 34px;
   }
+  @media (max-width:640px){ .info-card{ padding:28px 24px; } }
   .info-card .ic-label{
     font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold);
     margin-bottom:22px; font-weight:600;
@@ -138,6 +181,7 @@
   .strip-row span:last-child::after{ content:''; margin:0; }
 
   section{ padding:100px 0; }
+  @media (max-width:640px){ section{ padding:56px 0; } }
   .section-head{ max-width:620px; margin-bottom:52px; }
   .section-head h2{ font-size:clamp(27px,3.2vw,36px); margin-top:14px; line-height:1.18; }
   .section-head p{ margin-top:14px; font-size:16px; line-height:1.68; color:var(--steel); }
@@ -175,7 +219,7 @@
   /* ---------- TESTIMONIALS ---------- */
   .notes-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
   .note-card{ background:var(--paper); padding:30px 28px; display:flex; flex-direction:column; gap:16px; }
-  .note-card .quote-mark{ font-family:'Lora',serif; font-size:34px; color:var(--gold); line-height:1; }
+  .note-card .quote-mark{ font-family:'Source Serif 4',serif; font-size:32px; color:var(--gold); line-height:1; }
   .note-card p{ font-size:14.5px; line-height:1.65; color:#33362F; margin:0; flex:1; }
   .note-foot{ display:flex; justify-content:space-between; align-items:center; padding-top:14px; border-top:1px solid var(--line); font-size:12.5px; color:var(--steel); }
   .note-foot .name{ color:var(--ink); font-weight:600; font-size:14px; }
@@ -188,6 +232,10 @@
   .cta-panel h2{ font-size:clamp(27px,3.4vw,38px); line-height:1.16; color:var(--paper); }
   .cta-panel p{ margin-top:14px; font-size:15.5px; color:rgba(250,250,247,0.68); max-width:46ch; line-height:1.65; }
   .cta-btn-row{ display:flex; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  @media (max-width:480px){
+    .cta-btn-row{ flex-direction:column; }
+    .cta-btn-row .btn{ width:100%; justify-content:center; }
+  }
   @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} .cta-panel{grid-template-columns:1fr;} }
 
   /* ---------- DISCLAIMER ---------- */
@@ -221,9 +269,35 @@
     <div class="nav-actions">
       <a class="phone-link" href="tel:+17039721886">(703) 972-1886</a>
       <a class="btn btn-navy" href="tel:+17039721886">Call the Office</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </button>
     </div>
   </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#services">Practice Areas</a>
+    <a href="#hours">Office &amp; Hours</a>
+    <a href="#notes">Client Notes</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+17039721886">Call (703) 972-1886</a>
+  </div>
 </header>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobilePanel = document.getElementById('mobilePanel');
+  menuToggle.addEventListener('click', () => {
+    const open = mobilePanel.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobilePanel.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
 
 <main id="top">
 
